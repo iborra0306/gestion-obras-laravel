@@ -23,11 +23,8 @@ class ObraRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'codigo' => ['required', 'string', 'max:7'],
             'descripcion' => ['required', 'string', 'max:255'],
-            'cliente_id' => ['required', 'int'],
-            'total' => ['required', 'numeric', 'min:1'],
-            'cobrado' => ['nullable', 'numeric'],
+            'cliente_id' => ['required', 'exists:clientes,id'],
         ];
     }
 
@@ -35,10 +32,9 @@ class ObraRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'codigo.required' => 'El codigo de la obra es obligatorio.',
             'descripcion.required' => 'La descripcion de la obra es obligatorio.',
             'cliente_id.required' => 'El cliente de la obra es obligatorio.',
-            'total.required' => 'El total de la obra debe ser mayor a 0',
+            'cliente_id.exists' => 'El cliente elegido no existe.'
         ];
     }
 
@@ -46,11 +42,8 @@ class ObraRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'codigo' => 'codigo',
             'descripcion' => 'descripcion',
-            'cliente_id' => 'cliente_id',
-            'total' => 'total',
-            'cobrado' => 'cobrado',
+            'cliente_id' => 'cliente',
         ];
     }
 }

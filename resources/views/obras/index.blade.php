@@ -1,26 +1,17 @@
 <x-layout titulo="Obras">
-    <x-cabecera titulo="Obras" subtitulo="Trabajos en curso y terminados">
+    <x-cabecera titulo="Obras" subtitulo="Obras en curso y terminados">
         <x-boton :href="route('obras.create')">Nueva obra</x-boton>
     </x-cabecera>
 
-    <x-tabla :columnas="['Código', 'Descripción', 'Total', 'Cobrado', 'Estado', '']" vacio="No hay obras.">
-        @foreach ($obras as $id => $obra)
+    <x-tabla :columnas="['Código', 'Descripción', 'Cliente']" vacio="No hay obras.">
+        @foreach ($obras as $obra)
             <tr>
-                <td><a href="{{ route('obras.show', $id) }}">{{ $obra['codigo'] }}</a></td>
-                <td>{{ $obra['descripcion'] }}</td>
-                <td>{{ number_format($obra['total'], 2, ',', '.') }} €</td>
-                <td>{{ number_format($obra['cobrado'], 2, ',', '.') }} €</td>
-                <td>
-                    @if ($obra['cobrado'] <= 0)
-                        Pendiente
-                    @elseif ($obra['cobrado'] < $obra['total'])
-                        Parcial
-                    @else
-                        Pagado
-                    @endif
-                </td>
-                <td class="text-right"><a href="{{ route('obras.edit', $id) }}">Editar</a></td>
+                <td><a href="{{ route('obras.show', $obra->id) }}">{{ $obra->codigo }}</a></td>
+                <td>{{ $obra->descripcion }}</td>
+                <td>{{ $obra->cliente->nombre_completo }}</td>
             </tr>
         @endforeach
+
+        <x-slot:pie>{{ $obras->links() }}</x-slot:pie>
     </x-tabla>
 </x-layout>

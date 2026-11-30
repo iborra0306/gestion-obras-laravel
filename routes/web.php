@@ -9,6 +9,7 @@ require __DIR__ . '/obras.php';
 require __DIR__ . '/trabajadores.php';
 require __DIR__ . '/proveedores.php';
 require __DIR__ . '/especialistas.php';
+require __DIR__ . '/gastos.php';
 
 Route::get('/', HomeController::class);
 

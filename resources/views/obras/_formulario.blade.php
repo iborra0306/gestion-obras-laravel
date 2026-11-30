@@ -2,14 +2,14 @@
     $obra ??= null;
 
     $campos = [
-        'codigo' => ['Código', $obra['codigo'] ?? null],
-        'descripcion' => ['Descripcion', $obra['descripcion'] ?? null],
-        'cliente_id'  => ['Cliente', $obra['cliente_id'] ?? null],
-        'total'  => ['Total', $obra['total'] ?? null],
-        'cobrado'  => ['Cobrado', $obra['cobrado'] ?? null],
+        'descripcion' => ['Descripcion', $obra?->descripcion],
     ];
 @endphp
 
 @foreach ($campos as $name => [$etiqueta, $valor])
     <x-campo :name="$name" :etiqueta="$etiqueta" :valor="$valor" />
 @endforeach
+
+<x-selector name="cliente_id" etiqueta="Cliente"
+          :opciones="$clientes->pluck('nombre_completo', 'id')"
+          :valor="$obra->cliente_id ?? null" />
