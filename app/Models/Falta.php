@@ -13,6 +13,14 @@ class Falta extends Model
 
     protected $table = 'faltas';
 
+    public const TIPOS = [
+        'vacaciones'    => 'Vacaciones',
+        'baja_medica'   => 'Baja médica',
+        'personal'      => 'Personal',
+        'injustificada' => 'Injustificada',
+        'otro'          => 'Otro',
+    ];
+
     protected $fillable = ['trabajador_id', 'fecha_inicio', 'fecha_fin', 'tipo', 'motivo', 'user_id'];
 
     protected function casts(): array
@@ -42,5 +50,17 @@ class Falta extends Model
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    // Texto legible del tipo: $falta->tipo_texto
+    public function getTipoTextoAttribute(): string
+    {
+        return self::TIPOS[$this->tipo] ?? '—';
+    }
+
+    // Días de la falta, contando el primero y el último: $falta->dias
+    public function getDiasAttribute(): int
+    {
+        return $this->fecha_inicio->diffInDays($this->fecha_fin) + 1;
     }
 }

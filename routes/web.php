@@ -10,9 +10,9 @@ require __DIR__ . '/trabajadores.php';
 require __DIR__ . '/proveedores.php';
 require __DIR__ . '/especialistas.php';
 require __DIR__ . '/gastos.php';
+require __DIR__ . '/faltas.php';
 
 Route::get('/', HomeController::class);
-
 
 Route::get('/dashboard', function () {
     return view('dashboard');
