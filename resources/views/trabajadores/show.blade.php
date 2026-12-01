@@ -1,7 +1,7 @@
 @use('App\Support\Formato')
 
 <x-layout titulo="Trabajador">
-    <x-cabecera :titulo="$trabajador->nombre" subtitulo="Ficha de trabajador">
+    <x-cabecera :titulo="$trabajador->nombre_completo" subtitulo="Ficha de trabajador">
         <x-boton :href="route('trabajadores.edit', $trabajador->id)">Editar</x-boton>
         <x-borrar :action="route('trabajadores.destroy', $trabajador->id)" pregunta="¿Borrar este trabajador?" texto="Borrar" />
     </x-cabecera>
