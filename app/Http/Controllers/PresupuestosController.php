@@ -21,7 +21,7 @@ class PresupuestosController extends Controller
 
     public function show(int $id): View
     {
-        return view('presupuestos.show', ['presupuesto' => Presupuesto::with(['cliente', 'lineas', 'proveedores', 'presupuestos'])->findOrFail($id)]);
+        return view('presupuestos.show', ['presupuesto' => Presupuesto::with(['cliente', 'lineas', 'proveedores', 'especialistas'])->findOrFail($id)]);
     }
 
     public function create(): View
