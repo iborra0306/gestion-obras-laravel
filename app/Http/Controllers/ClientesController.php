@@ -51,7 +51,7 @@ class ClientesController extends Controller
         $cliente = Cliente::findOrFail($id);
 
         if($cliente->presuouestos()->exists()) {
-            return back()->with('error', 'No se puede borrar: el cliente tiene presupuestos.')
+            return back()->with('error', 'No se puede borrar: el cliente tiene presupuestos.');
         }
 
         $cliente->delete();
