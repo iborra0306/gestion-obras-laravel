@@ -49,6 +49,11 @@ class ClientesController extends Controller
     public function destroy(int $id): RedirectResponse
     {
         $cliente = Cliente::findOrFail($id);
+
+        if($cliente->presuouestos()->exists()) {
+            return back()->with('error', 'No se puede borrar: el cliente tiene presupuestos.')
+        }
+
         $cliente->delete();
 
         return redirect()->route('clientes.index')

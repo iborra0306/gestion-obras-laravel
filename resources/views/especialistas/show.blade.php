@@ -16,4 +16,12 @@
             <x-dato etiqueta="Correo">{{ $especialista->correo }}</x-dato>
         </dl>
     </x-tarjeta>
+
+    <x-tarjeta titulo="Presupuestos" class="mt-4">
+        @forelse ($especialista->presupuestos as $presupuesto)
+            <p><a href="{{ route('presupuestos.show', $presupuesto->id) }}">{{ $presupuesto->codigo }}</a></p>
+        @empty
+            <p class="text-slate-500">No hay presupuestos.</p>
+        @endforelse
+    </x-tarjeta>
 </x-layout>
