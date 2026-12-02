@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ObraRequest;
+use App\Http\Requests\VincularPresupuestoRequest;
 use App\Models\Cliente;
 use App\Models\Obra;
+use App\Models\Presupuesto;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -24,6 +26,7 @@ class ObrasController extends Controller
             'obra' => $obra,
             'id' => $id,
             'cliente' => $cliente?->nombre_completo ?? '',
+            'libres' => Presupuesto::whereNull('obra_id')->where('cliente_id', $obra->cliente_id)->orderBy('codigo')->get(),
         ]);
     }
 
@@ -63,5 +66,12 @@ class ObrasController extends Controller
 
         return redirect()->route('obras.index')
             ->with('mensaje', "Obra {$obra->codigo} eliminado correctamente");
+    }
+
+    public function vincularPresupuesto(VincularPresupuestoRequest $request, Obra $obra): RedirectResponse
+    {
+        Presupuesto::findOrFail($request->validated('presupuesto_id'))->update(['obra_id' => $obra->id]);
+
+        return redirect()->route('obras.show', $obra->id)->with('mensaje', 'Presupuesto vinculado.');
     }
 }
