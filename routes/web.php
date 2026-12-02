@@ -12,6 +12,7 @@ require __DIR__ . '/especialistas.php';
 require __DIR__ . '/gastos.php';
 require __DIR__ . '/faltas.php';
 require __DIR__ . '/presupuestos.php';
+require __DIR__ . '/lineasPresupuesto.php';
 
 Route::get('/', HomeController::class);
 
