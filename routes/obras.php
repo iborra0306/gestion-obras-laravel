@@ -12,5 +12,7 @@ Route::controller(ObrasController::class)->prefix('obras')->name('obras.')->grou
         Route::get('edit/{id}', 'edit')->whereNumber('id')->name('edit');
         Route::put('update/{id}', 'update')->name('update')->whereNumber('id');
         Route::delete('destroy/{id}', 'destroy')->name('destroy')->whereNumber('id');
+        // vincular obra-presupuesto
+        Route::post('/{obra}/vincular-presupuesto', 'vincularPresupuesto')->name('vincular-presupuesto');
     });
 });

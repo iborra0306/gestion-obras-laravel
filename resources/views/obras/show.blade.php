@@ -14,4 +14,20 @@
             @endif
         </dl>
     </x-tarjeta>
+
+    <x-formulario :action="route('obras.vincular-presupuesto', $obra->id)" boton="Vincular" class="mt-4">
+        <x-selector name="presupuesto_id" etiqueta="Presupuesto libre" :opciones="$libres->pluck('codigo', 'id')" />
+    </x-formulario>
+
+    <h2 class="mt-8 mb-3 text-lg font-semibold text-slate-900">Presupuestos</h2>
+
+    <x-tabla :columnas="['Código', 'Fecha', 'Estado']">
+        @foreach ($obra->presupuestos as $presupuesto)
+            <tr>
+                <td><a href="{{ route('presupuestos.show', $presupuesto->id) }}">{{ $presupuesto->codigo }}</a></td>
+                <td>{{ $presupuesto->fecha }}</td>
+                <td>{{ $presupuesto->estado === 'aprobado' ? 'Aprobado' : 'No aprobado' }}</td>
+            </tr>
+        @endforeach
+    </x-tabla>
 </x-layout>
