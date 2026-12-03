@@ -1,4 +1,8 @@
 <x-tarjeta titulo="Partes de trabajo">
+    <x-slot:acciones>
+        <x-boton :href="route('obras.partes-trabajo.create', $obra->id)">Nuevo parte de trabajo</x-boton>
+    </x-slot:acciones>
+
     <x-tabla :columnas="['Fecha', 'Descripción', 'Trabajadores', 'Horas', 'Coste', '']" vacio="No hay partes de trabajo.">
         @foreach ($obra->partesTrabajo as $parte)
             <tr>

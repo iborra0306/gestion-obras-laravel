@@ -49,13 +49,13 @@ class ObrasController extends Controller
 
     public function create(): View
     {
-        return view('obras.create', ['clientes' => Cliente::orderBy('apellido')->get()]);
+        return view('obras.create', ['clientes' => Cliente::orderBy('apellidos')->get()]);
     }
 
     public function edit(int $id): View
     {
 
-        return view('obras.edit', ['obra' => Obra::findOrFail($id), 'clientes' => Cliente::orderBy('apellido')->get()]);
+        return view('obras.edit', ['obra' => Obra::findOrFail($id), 'clientes' => Cliente::orderBy('apellidos')->get()]);
     }
 
     public function store(ObraRequest $request): RedirectResponse
