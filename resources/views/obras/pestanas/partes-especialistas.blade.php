@@ -1,3 +1,23 @@
 <x-tarjeta titulo="Partes Especialista">
-    <x-tabla :columnas="['Fecha', 'Especialistas', 'Documento', 'Importe', 'Estado de pago', '']" vacio="No hay partes de especialistas." />
+    <x-slot:acciones>
+        <x-boton :href="route('obras.partes-especialista.create', $obra->id)">Nuevo parte de especialista</x-boton>
+    </x-slot:acciones>
+
+    <x-tabla :columnas="['Fecha', 'Especialistas', 'Documento', 'Importe', 'Estado de pago', '']" vacio="No hay partes de especialistas.">
+        @foreach ($obra->partesEspecialista as $parte)
+            <tr>
+                <td>{{ $parte->fecha?->format('d/m/Y') }}</td>
+                <td>{{ $parte->especialista->nombre }}</td>
+                <td class="text-right">{{ number_format($parte->importe, 2, ',', '.') }}</td>
+                <td>
+                    <x-insignia :color="$parte->estado_pago === 'pagado' ? 'verde' : 'ambar'">
+                        {{ $parte->estado_pago === 'pagado' ? 'Pagado' : 'Pendiente' }}
+                    </x-insignia>
+                </td>
+                <td class="text-right">
+                    <x-borrar :action="route('obras.partes-especialista.destroy', [$obra->id, $parte->id])" pregunta="¿Borrar al servicio?" discreto/>
+                </td>
+            </tr>
+        @endforeach
+    </x-tabla>
 </x-tarjeta>

@@ -14,9 +14,17 @@ Route::controller(ObrasController::class)->prefix('obras')->name('obras.')->grou
         Route::delete('destroy/{id}', 'destroy')->name('destroy')->whereNumber('id');
         // vincular obra-presupuesto
         Route::post('/{obra}/vincular-presupuesto', 'vincularPresupuesto')->name('vincular-presupuesto');
-        // Rutas para partes-trabajo
+        // partes-trabajo
         Route::get('/{obra}/partes-trabajo/create', 'create')->name('partes-trabajo.create');
         Route::post('/{obra}/partes-trabajo', 'store')->name('partes-trabajo.store');
         Route::delete('/{obra}/partes-trabajo/{parte}', 'destroy')->name('partes-trabajo.destroy');
+        // partes-proveedor
+        Route::get('/{obra}/partes-proveedor/create', 'create')->name('partes-proveedor.create');
+        Route::post('/{obra}/partes-proveedor', 'store')->name('partes-proveedor.store');
+        Route::delete('/{obra}/partes-proveedor/{parte}', 'destroy')->name('partes-proveedor.destroy');
+        // partes-especialista
+        Route::get('/{obra}/partes-especialista/create', 'create')->name('partes-especialista.create');
+        Route::post('/{obra}/partes-especialista', 'store')->name('partes-especialista.store');
+        Route::delete('/{obra}/partes-especialista/{parte}', 'destroy')->name('partes-especialista.destroy');
     });
 });
