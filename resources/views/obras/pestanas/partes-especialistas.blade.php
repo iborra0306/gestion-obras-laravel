@@ -15,7 +15,7 @@
                     </x-insignia>
                 </td>
                 <td class="text-right">
-                    <x-borrar :action="route('obras.partes-especialista.destroy', [$obra->id, $parte->id])" pregunta="¿Borrar al servicio?" discreto/>
+                    <x-borrar :action="route('obras.partes-especialista.destroy', [$obra->id, $parte->id])" pregunta="¿Borrar el parte de especialista?" discreto/>
                 </td>
             </tr>
         @endforeach

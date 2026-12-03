@@ -12,7 +12,7 @@
                 <td class="text-right">{{ \App\Support\Formato::n($parte->lineas->sum('horas')) }}</td>
                 <td class="text-right">{{ \App\Support\Formato::n($parte->lineas->sum(fn ($l) => $l->horas * $l->coste_hora)) }}</td>
                 <td class="text-right">
-                    <x-borrar :action="route('obras.partes-trabajo.destroy', [$obra->id, $parte->id])" pregunta="¿Borrar el parte?" discreto />
+                    <x-borrar :action="route('obras.partes-trabajo.destroy', [$obra->id, $parte->id])" pregunta="¿Borrar el parte de trabajo?" discreto />
                 </td>
             </tr>
         @endforeach
