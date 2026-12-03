@@ -14,5 +14,9 @@ Route::controller(ObrasController::class)->prefix('obras')->name('obras.')->grou
         Route::delete('destroy/{id}', 'destroy')->name('destroy')->whereNumber('id');
         // vincular obra-presupuesto
         Route::post('/{obra}/vincular-presupuesto', 'vincularPresupuesto')->name('vincular-presupuesto');
+        // Rutas para partes-trabajo
+        Route::get('/{obra}/partes-trabajo/create', 'create')->name('partes-trabajo.create');
+        Route::post('/{obra}/partes-trabajo', 'store')->name('partes-trabajo.store');
+        Route::delete('/{obra}/partes-trabajo/{parte}', 'destroy')->name('partes-trabajo.destroy');
     });
 });

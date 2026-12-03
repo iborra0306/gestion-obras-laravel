@@ -7,7 +7,9 @@
                 <td>{{ $parte->lineas->map(fn ($l) => $l->trabajador->nombre_completo)->join(', ') }}</td>
                 <td class="text-right">{{ \App\Support\Formato::n($parte->lineas->sum('horas')) }}</td>
                 <td class="text-right">{{ \App\Support\Formato::n($parte->lineas->sum(fn ($l) => $l->horas * $l->coste_hora)) }}</td>
-                <td></td>
+                <td class="text-right">
+                    <x-borrar :action="route('obras.partes-trabajo.destroy', [$obra->id, $parte->id])" pregunta="¿Borrar el parte?" discreto />
+                </td>
             </tr>
         @endforeach
     </x-tabla>
