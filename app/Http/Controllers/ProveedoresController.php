@@ -75,8 +75,7 @@ class ProveedoresController extends Controller
         try {
             $proveedor->delete();
         } catch (QueryException $e) {
-            return redirect()->route('proveedores.show', $id)
-                ->with('error', "No se puede borrar a {$proveedor->nombre}: tiene partes de proveedor.");
+            return back()->with('error', "No se puede borrar a {$proveedor->nombre}: tiene partes de proveedor.");
         }
 
         return redirect()->route('proveedores.index')

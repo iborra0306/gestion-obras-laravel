@@ -54,8 +54,7 @@ class TrabajadoresController extends Controller
         try {
             $trabajador->delete();
         } catch (QueryException $e) {
-            return redirect()->route('trabajadores.show', $id)
-                ->with('error', "No se puede borrar a {$trabajador->nombre_completo}: tiene partes de trabajo.");
+            return back()->with('error', "No se puede borrar a {$trabajador->nombre_completo}: tiene partes de trabajo.");
         }
 
         return redirect()->route('trabajadores.index')

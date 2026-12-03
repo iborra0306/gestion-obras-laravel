@@ -75,8 +75,7 @@ class EspecialistasController extends Controller
         try {
             $especialista->delete();
         } catch (QueryException $e) {
-            return redirect()->route('especialistas.show', $id)
-                ->with('error', "No se puede borrar a {$especialista->nombre}: tiene partes.");
+            return back()->with('error', "No se puede borrar a {$especialista->nombre}: tiene partes.");
         }
 
         return redirect()->route('especialistas.index')
