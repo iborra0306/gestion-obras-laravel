@@ -24,7 +24,7 @@ class ParteProveedorRequest extends FormRequest
     {
         return [
             'proveedor_id' => ['required', 'exists:proveedores,id'],
-            'importe' => ['required', 'numeric', 'gt::0'],
+            'importe' => ['required', 'numeric', 'gt:0'],
             'estado_pago' => ['nullable', 'in:pendiente,pagado'],
             'fecha' => ['nullable', 'date'],
             'descripcion' => ['nullable', 'string', 'max:255'],

@@ -2,7 +2,7 @@
     <x-cabecera titulo="Nuevo parte de proveedor" :subtitulo="$obra->codigo"/>
 
     <x-formulario :action="route('obras.partes-proveedor.store', $obra->id)" :cancelar="route('obras.show', [$obra->id, 'pestana' => 'partes-proveedor'])" class="mt-4">
-        <x-selector name="proveedor_id" etiqueta="Proveedor" :opciones="$proveedores->pluck('nombre', 'id')" />
+        <x-selector name="proveedor_id" etiqueta="Proveedor" :opciones="$proveedor->pluck('nombre', 'id')" />
             <x-campo name="importe" etiqueta="Importe" />
             <x-selector name="estado_pago" etiqueta="Estado de pago" :opciones="['pendiente' => 'Pendiente', 'pagado' => 'Pagado']" />
             <x-campo name="fecha" etiqueta="Fecha" type="date" />

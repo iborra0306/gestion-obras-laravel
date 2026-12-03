@@ -33,7 +33,7 @@ class PartesProveedorController extends Controller
         abort_if($parte->obra_id !== $obra->id, 404);
         $parte->delete();
 
-        return redirect()->route('obras.show', [$obra->id, 'pestanas' => 'partes-proveedor'])
+        return redirect()->route('obras.show', [$obra->id, 'pestana' => 'partes-proveedor'])
             ->with('mensaje', 'Parte de proveedor borrado.');
     }
 }

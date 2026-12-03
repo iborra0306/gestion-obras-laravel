@@ -14,7 +14,7 @@ class PartesTrabajoController extends Controller
 {
     public function create(Obra $obra): View
     {
-        return view('partes-trabaajo.create', [
+        return view('partes-trabajo.create', [
             'obra' => $obra,
             'trabajadores' => Trabajador::orderBy('apellido')->get(),
         ]);
@@ -23,7 +23,7 @@ class PartesTrabajoController extends Controller
     public function store(ParteTrabajoRequest $request, Obra $obra): RedirectResponse
     {
         $parte = $obra->partesTrabajo()->create([
-            'fecha' => $request->validate('fecha'),
+            'fecha' => $request->validated('fecha'),
             'descripcion' => $request->validated('descripcion'),
             'user_id' => $request->user()->id,
         ]);
@@ -42,6 +42,6 @@ class PartesTrabajoController extends Controller
 
         $parte->delete();
 
-        return redirect()->route('obras.show', [$parte->id, 'pestana' => 'partes.trabajo']);
+        return redirect()->route('obras.show', [$parte->id, 'pestana' => 'partes-trabajo']);
     }
 }

@@ -22,7 +22,7 @@ class ObrasController extends Controller
         'resumen' => 'Resumen',
         'partes-trabajo' => 'Partes de trabajo',
         'partes-proveedor' => 'Proveedores',
-        'partes-especialistas' => 'Especialistas',
+        'partes-especialista' => 'Especialistas',
         'ingresos' => 'Ingresos'
     ];
 

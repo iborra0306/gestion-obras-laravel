@@ -2,7 +2,7 @@
     <x-cabecera titulo="Nuevo parte de especialista" :subtitulo="$obra->codigo"/>
 
     <x-formulario :action="route('obras.partes-especialista.store', $obra->id)" :cancelar="route('obras.show', [$obra->id, 'pestana' => 'partes-especialista'])" class="mt-4">
-        <x-selector name="especialista_id" etiqueta="Especialista" :opciones="$especialistas->pluck('nombre', 'id')" />
+        <x-selector name="especialista_id" etiqueta="Especialista" :opciones="$especialista->pluck('nombre', 'id')" />
             <x-campo name="importe" etiqueta="Importe" />
             <x-selector name="estado_pago" etiqueta="Estado de pago" :opciones="['pendiente' => 'Pendiente', 'pagado' => 'Pagado']" />
             <x-campo name="fecha" etiqueta="Fecha" type="date" />

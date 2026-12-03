@@ -32,7 +32,7 @@ class IngresosController extends Controller
         abort_if($ingreso->obra_id !== $obra->id, 404);
         $ingreso->delete();
 
-        return redirect()->route('obras.show', [$obra->id, 'pestanas' => 'ingresos'])
+        return redirect()->route('obras.show', [$obra->id, 'pestana' => 'ingresos'])
             ->with('mensaje', 'Ingreso borrado.');
     }
 }
