@@ -8,6 +8,7 @@ use App\Models\Cliente;
 use App\Models\Obra;
 use App\Models\Presupuesto;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ObrasController extends Controller
@@ -17,17 +18,33 @@ class ObrasController extends Controller
         return view('obras.index', ['obras' => Obra::orderBy('codigo')->paginate(15)]);
     }
 
-    public function show(int $id): View
+    public const PESTANAS = [
+        'resumen' => 'Resumen',
+        'partes-trabajo' => 'Partes de trabajo',
+        'partes-proveedor' => 'Proveedores',
+        'partes-especialistas' => 'Especialistas', 
+    ];
+
+    public function show(Request $request, int $id): View
     {
         $obra = Obra::findOrFail($id);
-        $cliente = $obra->cliente;
+        $pestanas = self::PESTANAS;
+        $pestana = in_array($request->query('pestana'), array_keys($pestanas), true) ? $request->query('pestana') : 'resumen';
+        // se calcula solo cunado la pestaña es el resumen
+        // con collect() la variable existe en otras pestañas
+        $libres = $pestana === 'resumen'
+            ? Presupuesto::whereNull('obra_id')->where('cliente_id', $obra->cliente_id)->orderBy('codigo')->get()
+            : collect();
 
-        return view('obras.show', [
-            'obra' => $obra,
-            'id' => $id,
-            'cliente' => $cliente?->nombre_completo ?? '',
-            'libres' => Presupuesto::whereNull('obra_id')->where('cliente_id', $obra->cliente_id)->orderBy('codigo')->get(),
-        ]);
+        $obra->load(match ($pestana) {
+            'partes-trabajo' => ['partesTrabajo.lineas.trabajador'],
+            'partes-proveedor' => ['partesProveedor.proveedor'],
+            'partes-especialista' => ['partesEspecialista.especialista'],
+            'ingresos' => ['ingresos'],
+            default => ['cliente', 'presupuestos'],
+        });
+
+        return view('obras.show', compact('obra', 'pestanas', 'pestana', 'libres'));
     }
 
     public function create(): View

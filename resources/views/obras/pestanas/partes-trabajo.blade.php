@@ -1,0 +1,14 @@
+<x-tarjeta titulo="Partes de trabajo">
+    <x-tabla :columnas="['Fecha', 'Descripción', 'Trabajadores', 'Horas', 'Coste', '']" vacio="No hay partes de trabajo.">
+        @foreach ($obra->partesTrabajo as $parte)
+            <tr>
+                <td>{{ $parte->fecha?->format('d/m/Y') }}</td>
+                <td>{{ $parte->descripcion }}</td>
+                <td>{{ $parte->lineas->map(fn ($l) => $l->trabajador->nombre_completo)->join(', ') }}</td>
+                <td class="text-right">{{ \App\Support\Formato::n($parte->lineas->sum('horas')) }}</td>
+                <td class="text-right">{{ \App\Support\Formato::n($parte->lineas->sum(fn ($l) => $l->horas * $l->coste_hora)) }}</td>
+                <td></td>
+            </tr>
+        @endforeach
+    </x-tabla>
+</x-tarjeta>
