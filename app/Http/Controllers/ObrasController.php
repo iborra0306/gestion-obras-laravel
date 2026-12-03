@@ -22,7 +22,8 @@ class ObrasController extends Controller
         'resumen' => 'Resumen',
         'partes-trabajo' => 'Partes de trabajo',
         'partes-proveedor' => 'Proveedores',
-        'partes-especialistas' => 'Especialistas', 
+        'partes-especialistas' => 'Especialistas',
+        'ingresos' => 'Ingresos'
     ];
 
     public function show(Request $request, int $id): View

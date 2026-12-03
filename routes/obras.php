@@ -41,4 +41,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/', 'store')->name('store');
         Route::delete('{parte}', 'destroy')->name('destroy');
     });
+
+    // ingresos
+    Route::controller(IngresosController::class)->prefix('obras/{obra}/ingresos')->name('obras.ingresos.')->group(function () {
+        Route::get('create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::delete('{ingreso}', 'destroy')->name('destroy');
+    });
 });
