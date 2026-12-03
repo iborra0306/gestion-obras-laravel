@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\ReglaNegocioException;
 use Illuminate\View\View;
 use App\Http\Requests\ProveedorRequest;
 use Illuminate\Http\RedirectResponse;
@@ -72,10 +73,8 @@ class ProveedoresController extends Controller
     {
         $proveedor = Proveedor::findOrFail($id);
 
-        try {
-            $proveedor->delete();
-        } catch (QueryException $e) {
-            return back()->with('error', "No se puede borrar a {$proveedor->nombre}: tiene partes de proveedor.");
+        if ($proveedor->partes()->exists()) {
+            throw new ReglaNegocioException("No se puede borrar a {$proveedor->nombre}: tiene partes de proveedor.");
         }
 
         return redirect()->route('proveedores.index')

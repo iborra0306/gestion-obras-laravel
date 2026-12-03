@@ -6,6 +6,7 @@ use App\Http\Requests\ClienteRequest;
 use App\Models\Cliente;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use App\Exceptions\ReglaNegocioException;
 
 class ClientesController extends Controller
 {
@@ -50,8 +51,8 @@ class ClientesController extends Controller
     {
         $cliente = Cliente::findOrFail($id);
 
-        if($cliente->presupuestos()->exists()) {
-            return back()->with('error', 'No se puede borrar: el cliente tiene presupuestos.');
+        if ($cliente->presupuestos()->exists()) {
+            throw new ReglaNegocioException("No se puede borrar a {$cliente->nombre_completo}: tiene presupuestos.");
         }
 
         $cliente->delete();
