@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Concerns\TieneCodigo;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use App\Models\LineaPresupuesto;
 
 class Presupuesto extends Model
 {
@@ -78,5 +80,20 @@ class Presupuesto extends Model
     public function especialistas(): BelongsToMany
     {
         return $this->belongsToMany(Especialista::class, 'especialista_presupuesto', 'presupuesto_id', 'especialista_id');
+    }
+
+    protected function baseImponible(): Attribute
+    {
+        return Attribute::get(fn () => round($this->lineas->sum('total_linea'), 2));
+    }
+
+    protected function cuotaIva(): Attribute
+    {
+        return Attribute::get(fn () => round($this->base_imponible * ($this->iva ?? 21) / 100, 2));
+    }
+
+    protected function total(): Attribute
+    {
+        return Attribute::get(fn () => round($this->base_imponible + $this->cuota_iva, 2));
     }
 }
