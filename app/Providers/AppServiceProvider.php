@@ -2,6 +2,17 @@
 
 namespace App\Providers;
 
+use App\Models\Cliente;
+use App\Models\Gasto;
+use App\Models\Ingreso;
+use App\Models\Obra;
+use App\Models\ParteEspecialista;
+use App\Models\ParteProveedor;
+use App\Models\ParteTrabajo;
+use App\Models\Presupuesto;
+use App\Models\Trabajador;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +30,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Relation::enforceMorphMap([
+            'users' => User::class,
+            'clientes' => Cliente::class,
+            'trabajadores' => Trabajador::class,
+            'presupuestos' => Presupuesto::class,
+            'obras' => Obra::class,
+            'gastos' => Gasto::class,
+            'ingresos' => Ingreso::class,
+            'partes-trabajo' => ParteTrabajo::class,
+            'partes-proveedor' => ParteProveedor::class,
+            'partes-especialista' => ParteEspecialista::class,
+        ]);
     }
 }
