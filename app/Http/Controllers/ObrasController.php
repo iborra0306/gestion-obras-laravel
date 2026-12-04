@@ -7,6 +7,7 @@ use App\Http\Requests\VincularPresupuestoRequest;
 use App\Models\Cliente;
 use App\Models\Obra;
 use App\Models\Presupuesto;
+use App\Services\ObraService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -59,12 +60,11 @@ class ObrasController extends Controller
         return view('obras.edit', ['obra' => Obra::findOrFail($id), 'clientes' => Cliente::orderBy('apellidos')->get()]);
     }
 
-    public function store(ObraRequest $request): RedirectResponse
+    public function store(ObraRequest $request, ObraService $servicio): RedirectResponse
     {
-        $obra = Obra::create($request->validated());
-        $obra->gasto()->create();
+        $obra = $servicio->crear($request->validated());
 
-        return redirect()->route('obras.index')
+        return redirect()->route('obras.show', $obra->id)
             ->with('mensaje', "Obra {$obra->codigo} creada correctamente.");
     }
 
@@ -77,10 +77,9 @@ class ObrasController extends Controller
             ->with('mensaje', "Obra {$obra->codigo} actualizada correctamente.");
     }
 
-    public function destroy(int $id): RedirectResponse
+    public function destroy(Obra $obra, ObraService $servicio): RedirectResponse
     {
-        $obra = Obra::findOrFail($id);
-        $obra->delete();
+        $servicio->borrar($obra);
 
         return redirect()->route('obras.index')
             ->with('mensaje', "Obra {$obra->codigo} eliminado correctamente");

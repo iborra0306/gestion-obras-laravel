@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\ReglaNegocioException;
 use Illuminate\View\View;
 use App\Http\Requests\EspecialistaRequest;
 use Illuminate\Http\RedirectResponse;
@@ -72,10 +73,8 @@ class EspecialistasController extends Controller
     {
         $especialista = Especialista::findOrFail($id);
 
-        try {
-            $especialista->delete();
-        } catch (QueryException $e) {
-            return back()->with('error', "No se puede borrar a {$especialista->nombre}: tiene partes.");
+        if ($especialista->partes()->exists()) {
+            throw new ReglaNegocioException("NO se puede borrar a {$especialista->nombre}: tiene partes de especialista.");
         }
 
         return redirect()->route('especialistas.index')

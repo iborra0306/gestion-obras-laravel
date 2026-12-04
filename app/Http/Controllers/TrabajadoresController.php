@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\ReglaNegocioException;
 use Illuminate\View\View;
 use App\Http\Requests\TrabajadorRequest;
 use Illuminate\Http\RedirectResponse;
@@ -51,11 +52,10 @@ class TrabajadoresController extends Controller
     {
         $trabajador = Trabajador::findOrFail($id);
         
-        try {
-            $trabajador->delete();
-        } catch (QueryException $e) {
-            return back()->with('error', "No se puede borrar a {$trabajador->nombre_completo}: tiene partes de trabajo.");
+        if ($trabajador->lineasTrabajo()->exists()) {
+            throw new ReglaNegocioException("No se puede borrar a {$trabajador->nombre_completo}: tiene partes de proveedor.");
         }
+
 
         return redirect()->route('trabajadores.index')
             ->with('mensaje', "Trabajador {$trabajador->nombre} eliminado correctamente.");
