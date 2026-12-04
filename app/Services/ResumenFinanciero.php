@@ -6,6 +6,12 @@ use App\Models\Obra;
 
 class ResumenFinanciero
 {
+    public const TEXTO_PAGO = ['pendiente' => 'Pendiente', 'parcial' => 'Parcial', 'pagado' => 'Pagado'];
+    public const TEXTO_SALUD = ['verde' => 'Verde', 'ambar' => 'Ámbar', 'rojo' => 'Rojo'];
+    public const TEXTO_ESTADO = ['proceso' => 'En proceso', 'finalizado' => 'Finalizada'];
+
+    public const COLOR_PAGO = ['pendiente' => 'rojo', 'parcial' => 'ambar', 'pagado' => 'verde'];
+
     public function obra(Obra $obra): array
     {
         // ingresos y gastos

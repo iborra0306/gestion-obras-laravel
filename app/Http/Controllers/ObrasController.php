@@ -15,9 +15,14 @@ use Illuminate\View\View;
 
 class ObrasController extends Controller
 {
-    public function index(): View
+    public function index(ResumenFinanciero $resumen): View
     {
-        return view('obras.index', ['obras' => Obra::orderBy('codigo')->paginate(15)]);
+        $obras = Obra::with('cliente')->orderBy('codigo')->paginate(15);
+
+        $resumenes = $obras->getCollection()
+            ->mapWithKeys(fn ($o) => [$o->id => $resumen->obra($o)]);
+
+        return view('obras.index', compact('obras', 'resumenes'));
     }
 
     public const PESTANAS = [

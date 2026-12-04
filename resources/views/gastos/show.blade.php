@@ -1,3 +1,6 @@
+@use('App\Support\Formato')
+@use('App\Services\ResumenFinanciero', 'R')
+
 <x-layout titulo="Gasto">
     <x-cabecera :titulo="$gasto->codigo" subtitulo="Ficha de gasto">
         <x-boton :href="route('gastos.edit', $gasto->id)">Editar</x-boton>
@@ -16,6 +19,11 @@
             <x-dato etiqueta="Obra">{{ $gasto->obra->codigo }}</x-dato>
             <x-dato etiqueta="Presupuesto">{{ $gasto->presupuesto?->codigo ?? 'Sin presupuesto'}}</x-dato>
             <x-dato etiqueta="Obra"><a href="{{ route('obras.show', $gasto->obra) }}">{{ $gasto->obra->codigo }}</a></x-dato>
+            <x-dato etiqueta="Gastos">{{ Formato::n($r['gastos']) }} €</x-dato>
+            <x-dato etiqueta="Ingresos">{{ Formato::n($r['ingresos']) }} €</x-dato>
+            <x-dato etiqueta="Beneficio real">{{ Formato::n($r['beneficio']) }} €</x-dato>
+            <x-dato etiqueta="Pendiente">{{ Formato::n($r['debe']) }} €</x-dato>
+            <x-dato etiqueta="Estado">{{ R::TEXTO_ESTADO[$r['estado']] }}</x-dato>
         </dl>
     </x-tarjeta>
 </x-layout>

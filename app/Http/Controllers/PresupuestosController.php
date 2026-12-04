@@ -16,7 +16,7 @@ class PresupuestosController extends Controller
 {
     public function index(): View
     {
-        return view('presupuestos.index', ['presupuestos' => Presupuesto::with('cliente')->orderBy('codigo')->paginate(15)]);
+        return view('presupuestos.index', ['presupuestos' => Presupuesto::with(['cliente', 'lineas'])->paginate(15)]);
     }
 
     public function show(int $id): View

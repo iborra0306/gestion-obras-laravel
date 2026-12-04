@@ -14,6 +14,8 @@
             <x-dato etiqueta="Tipo">{{ $trabajador->tipo }}</x-dato>
             <x-dato etiqueta="Telefono">{{ $trabajador->telefono }}</x-dato>
             <x-dato etiqueta="Coste Hora Estandar">{{ Formato::n($trabajador->coste_hora_estandar) }} €</x-dato>
+            <x-dato etiqueta="Horas acumuladas">{{ Formato::n($trabajador->horas_totales) }} h</x-dato>
+            <x-dato etiqueta="Coste acumulado">{{ Formato::n($trabajador->total_euros) }} €</x-dato>
         </dl>
     </x-tarjeta>
 
