@@ -14,6 +14,7 @@ use App\Models\ParteTrabajo;
 use App\Models\Presupuesto;
 use App\Models\Proveedor;
 use App\Models\Trabajador;
+use App\Services\ObraService;
 use Illuminate\Database\Seeder;
 
 class ObrasTableSeeder extends Seeder
@@ -27,10 +28,13 @@ class ObrasTableSeeder extends Seeder
         $trabajadores = Trabajador::all();
         $proveedores = Proveedor::all();
         $especialistas = Especialista::all();
+        $servicio = app(ObraService::class);
 
         for ($i = 0; $i < 20; $i++) {
-            // Obra de un cliente ya existente
-            $obra = Obra::factory()->create(['cliente_id' => $clientes->random()->id]);
+            // Obra de un cliente ya existente, con su ficha de Gastos
+            $obra = $servicio->crear(
+                Obra::factory()->make(['cliente_id' => $clientes->random()->id])->toArray()
+            );
 
             // Presupuesto aprobado de ese cliente, vinculado a la obra
             $presupuesto = Presupuesto::factory()->create([
