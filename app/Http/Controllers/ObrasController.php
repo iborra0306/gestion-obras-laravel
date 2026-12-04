@@ -8,6 +8,7 @@ use App\Models\Cliente;
 use App\Models\Obra;
 use App\Models\Presupuesto;
 use App\Services\ObraService;
+use App\Services\ResumenFinanciero;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -27,7 +28,7 @@ class ObrasController extends Controller
         'ingresos' => 'Ingresos'
     ];
 
-    public function show(Request $request, int $id): View
+    public function show(Request $request, int $id, ResumenFinanciero $resumen): View
     {
         $obra = Obra::findOrFail($id);
         $pestanas = self::PESTANAS;
@@ -46,7 +47,9 @@ class ObrasController extends Controller
             default => ['cliente', 'presupuestos'],
         });
 
-        return view('obras.show', compact('obra', 'pestanas', 'pestana', 'libres'));
+        $r = $resumen->obra($obra);
+
+        return view('obras.show', compact('obra', 'pestanas', 'pestana', 'libres', 'r'));
     }
 
     public function create(): View
