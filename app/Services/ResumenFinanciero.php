@@ -63,7 +63,7 @@ class ResumenFinanciero
             'estado_pago' => $estadoPago,
             'salud' => $salud,
             'coste_hora' => $horas > 0 ? round($moo / $horas, 2) : 0,
-            'estado' => ($debe <= 0 && $ingresos < 0) ? 'finalizado' : 'proceso',
+            'estado' => ($debe <= 0 && $ingresos > 0) ? 'finalizado' : 'proceso',
         ];
     }
 }
