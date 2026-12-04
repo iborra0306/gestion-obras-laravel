@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\GastoRequest;
 use App\Models\Gasto;
+use App\Services\ResumenFinanciero;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -21,9 +22,14 @@ class GastosController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(int $id): View
+    public function show(int $id, ResumenFinanciero $resumen): View
     {
-        return view('gastos.show', ['gasto' => Gasto::findOrFail($id)]);
+        $gasto = Gasto::findOrFail($id);
+
+        return view('gastos.show', [
+            'gasto' => $gasto,
+            'r' => $resumen->obra($gasto->obra)
+        ]);
     }
 
     /**

@@ -8,15 +8,21 @@ use App\Models\Cliente;
 use App\Models\Obra;
 use App\Models\Presupuesto;
 use App\Services\ObraService;
+use App\Services\ResumenFinanciero;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ObrasController extends Controller
 {
-    public function index(): View
+    public function index(ResumenFinanciero $resumen): View
     {
-        return view('obras.index', ['obras' => Obra::orderBy('codigo')->paginate(15)]);
+        $obras = Obra::with('cliente')->orderBy('codigo')->paginate(15);
+
+        $resumenes = $obras->getCollection()
+            ->mapWithKeys(fn ($o) => [$o->id => $resumen->obra($o)]);
+
+        return view('obras.index', compact('obras', 'resumenes'));
     }
 
     public const PESTANAS = [
@@ -27,7 +33,7 @@ class ObrasController extends Controller
         'ingresos' => 'Ingresos'
     ];
 
-    public function show(Request $request, int $id): View
+    public function show(Request $request, int $id, ResumenFinanciero $resumen): View
     {
         $obra = Obra::findOrFail($id);
         $pestanas = self::PESTANAS;
@@ -46,7 +52,9 @@ class ObrasController extends Controller
             default => ['cliente', 'presupuestos'],
         });
 
-        return view('obras.show', compact('obra', 'pestanas', 'pestana', 'libres'));
+        $r = $resumen->obra($obra);
+
+        return view('obras.show', compact('obra', 'pestanas', 'pestana', 'libres', 'r'));
     }
 
     public function create(): View

@@ -24,7 +24,7 @@ class LineaPresupuesto extends Model
 
     protected function totalLinea(): Attribute
     {
-        return Attribute::get(fn () => $this->uds * $this->precio);
+        return Attribute::get(fn () => round($this->uds * $this->precio, 2));
     }
 
     public function presupuesto(): BelongsTo

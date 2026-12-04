@@ -1,26 +1,49 @@
-<x-tarjeta titulo="Datos">
-        <dl>
-            <x-dato etiqueta="Codigo">{{ $obra->codigo }}</x-dato>
-            <x-dato etiqueta="Descripcion">{{ $obra->descripcion }}</x-dato>
-            <x-dato etiqueta="Cliente">{{ $obra->cliente->nombre_completo }}</x-dato>
-            @if ($obra->gasto)
-                <x-dato etiqueta="Gasto"><a href="{{ route('gastos.show', $obra->gasto) }}">Ver gasto</a></x-dato>
-            @endif
-        </dl>
-    </x-tarjeta>
+@use('App\Support\Formato')
+@use('App\Services\ResumenFinanciero', 'R')
 
-    <x-formulario :action="route('obras.vincular-presupuesto', $obra->id)" boton="Vincular" class="mt-4">
-        <x-selector name="presupuesto_id" etiqueta="Presupuesto libre" :opciones="$libres->pluck('codigo', 'id')" />
-    </x-formulario>
+{{-- Indicadores --}}
+<div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
+    <x-kpi etiqueta="Total presupuesto">{{ Formato::n($r['total']) }} €</x-kpi>
+    <x-kpi etiqueta="Gastos">{{ Formato::n($r['gastos']) }} €</x-kpi>
+    <x-kpi etiqueta="Beneficio de caja" :tono="$r['beneficio'] < 0 ? 'negativo' : 'neutro'">{{ Formato::n($r['beneficio']) }} €</x-kpi>
+    <x-kpi etiqueta="Pendiente de cobro">{{ Formato::n($r['debe']) }} €</x-kpi>
+    <x-kpi etiqueta="Margen proyectado">{{ Formato::n($r['margen_proyectado']) }} €</x-kpi>
+</div>
 
-    <h2 class="mt-8 mb-3 text-lg font-semibold text-slate-900">Presupuestos</h2>
+{{-- Cobro y estado --}}
+<x-tarjeta titulo="Cobro">
+    <x-progreso :porcentaje="$r['porcentaje_cobrado']" />
+    <p class="mt-2 text-sm text-slate-600">{{ Formato::n($r['porcentaje_cobrado'], 1) }} % cobrado</p>
 
-    <x-tabla :columnas="['Código', 'Fecha', 'Estado']">
+    <div class="mt-3 flex gap-2">
+        <x-insignia :color="R::COLOR_PAGO[$r['estado_pago']]">{{ R::TEXTO_PAGO[$r['estado_pago']] }}</x-insignia>
+        <x-insignia :color="$r['salud']">{{ R::TEXTO_SALUD[$r['salud']] }}</x-insignia>
+    </div>
+</x-tarjeta>
+
+{{-- Datos de la obra --}}
+<x-tarjeta titulo="Datos de la obra">
+    <dl>
+        <x-dato etiqueta="Código">{{ $obra->codigo }}</x-dato>
+        <x-dato etiqueta="Descripción">{{ $obra->descripcion }}</x-dato>
+        <x-dato etiqueta="Cliente">{{ $obra->cliente?->nombre_completo }}</x-dato>
+    </dl>
+</x-tarjeta>
+
+{{-- Presupuestos vinculados --}}
+<x-tarjeta titulo="Presupuestos">
+    <x-tabla :columnas="['Código', 'Estado', 'Total']" vacio="No hay presupuestos vinculados.">
         @foreach ($obra->presupuestos as $presupuesto)
             <tr>
                 <td><a href="{{ route('presupuestos.show', $presupuesto->id) }}">{{ $presupuesto->codigo }}</a></td>
-                <td>{{ $presupuesto->fecha }}</td>
-                <td>{{ $presupuesto->estado === 'aprobado' ? 'Aprobado' : 'No aprobado' }}</td>
+                <td>{{ $presupuesto->estado }}</td>
+                <td>{{ Formato::n($presupuesto->total) }} €</td>
             </tr>
         @endforeach
     </x-tabla>
+
+    <x-formulario :action="route('obras.vincular-presupuesto', $obra->id)" boton="Vincular">
+        <x-selector name="presupuesto_id" etiqueta="Presupuesto libre del cliente" :opciones="$libres->pluck('codigo', 'id')" vacio="Elige uno" />
+    </x-formulario>
+</x-tarjeta>
+
