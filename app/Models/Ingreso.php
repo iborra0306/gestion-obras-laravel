@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\TieneBitacoras;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Concerns\TieneCodigo;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Ingreso extends Model
 {
-    use TieneCodigo, HasFactory;
+    use TieneCodigo, HasFactory, TieneBitacoras;
 
     public const PREFIJO = 'ING';
 

@@ -77,6 +77,8 @@ class EspecialistasController extends Controller
             throw new ReglaNegocioException("NO se puede borrar a {$especialista->nombre}: tiene partes de especialista.");
         }
 
+        $especialista->delete();
+
         return redirect()->route('especialistas.index')
                 ->with('mensaje', "Especialista {$especialista->nombre} eliminado correctamente");
     }

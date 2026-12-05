@@ -56,6 +56,7 @@ class TrabajadoresController extends Controller
             throw new ReglaNegocioException("No se puede borrar a {$trabajador->nombre_completo}: tiene partes de proveedor.");
         }
 
+        $trabajador->delete();
 
         return redirect()->route('trabajadores.index')
             ->with('mensaje', "Trabajador {$trabajador->nombre} eliminado correctamente.");

@@ -77,6 +77,8 @@ class ProveedoresController extends Controller
             throw new ReglaNegocioException("No se puede borrar a {$proveedor->nombre}: tiene partes de proveedor.");
         }
 
+        $proveedor->delete();
+
         return redirect()->route('proveedores.index')
             ->with('mensaje', "Proveedor {$proveedor->nombre} eliminado correctamente.");
     }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\TieneBitacoras;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Concerns\TieneCodigo;
@@ -14,7 +15,7 @@ use App\Models\LineaPresupuesto;
 
 class Presupuesto extends Model
 {
-    use TieneCodigo, HasFactory;
+    use TieneCodigo, HasFactory, TieneBitacoras;
 
     public const PREFIJO = 'PREP';
 
