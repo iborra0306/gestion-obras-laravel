@@ -17,7 +17,7 @@ class ClientesController extends Controller
 
     public function show(int $id): View
     {
-        return view('clientes.show', ['cliente' => Cliente::findOrFail($id)]);
+        return view('clientes.show', ['cliente' => Cliente::with(['observaciones.usuario'])->findOrFail($id)]);
     }
 
     public function create(): View

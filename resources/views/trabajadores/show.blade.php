@@ -41,4 +41,7 @@
     </table>
 
     <x-boton :href="route('trabajadores.faltas.create', $trabajador)">Nueva falta</x-boton>
+
+    @include('bitacoras.observaciones', ['modelo' => $trabajador, 'tipo' => 'trabajadores'])
+    @include('bitacoras.archivos', ['modelo' => $trabajador, 'tipo' => 'trabajadores'])
 </x-layout>

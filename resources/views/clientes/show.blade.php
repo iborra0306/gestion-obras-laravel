@@ -13,4 +13,6 @@
             <x-dato etiqueta="Teléfono">{{ $cliente->telefono }}</x-dato>
         </dl>
     </x-tarjeta>
+
+    @include('bitacoras.observaciones', ['modelo' => $cliente, 'tipo' => 'clientes'])
 </x-layout>

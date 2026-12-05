@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Concerns\TieneBitacoras;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Concerns\TieneCodigo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Gasto extends Model
 {
-    use TieneCodigo;
+    use TieneCodigo, TieneBitacoras;
 
     public const PREFIJO = 'GAS';
 

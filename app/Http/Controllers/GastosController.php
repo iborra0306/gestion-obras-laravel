@@ -26,6 +26,8 @@ class GastosController extends Controller
     {
         $gasto = Gasto::findOrFail($id);
 
+        $gasto->load(['archivos']);
+
         return view('gastos.show', [
             'gasto' => $gasto,
             'r' => $resumen->obra($gasto->obra)

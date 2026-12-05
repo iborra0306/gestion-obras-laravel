@@ -26,4 +26,6 @@
             <x-dato etiqueta="Estado">{{ R::TEXTO_ESTADO[$r['estado']] }}</x-dato>
         </dl>
     </x-tarjeta>
+
+    @include('bitacoras.observaciones', ['modelo' => $gasto, 'tipo' => 'gastos'])
 </x-layout>

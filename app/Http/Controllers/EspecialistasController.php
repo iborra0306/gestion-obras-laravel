@@ -43,7 +43,7 @@ class EspecialistasController extends Controller
      */
     public function show(string $id): View
     {
-        return view('especialistas.show', ['especialista' => Especialista::findOrFail($id)]);
+        return view('especialistas.show', ['especialista' => Especialista::with(['observaciones.usuario', 'incidencias.usuario'])->findOrFail($id)]);
     }
 
     /**
@@ -76,6 +76,8 @@ class EspecialistasController extends Controller
         if ($especialista->partes()->exists()) {
             throw new ReglaNegocioException("NO se puede borrar a {$especialista->nombre}: tiene partes de especialista.");
         }
+
+        $especialista->delete();
 
         return redirect()->route('especialistas.index')
                 ->with('mensaje', "Especialista {$especialista->nombre} eliminado correctamente");

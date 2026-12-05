@@ -43,7 +43,7 @@ class ProveedoresController extends Controller
      */
     public function show(string $id): View
     {
-        return view('proveedores.show', ['proveedor' => Proveedor::findOrFail($id)]);
+        return view('proveedores.show', ['proveedor' => Proveedor::with('observaciones.usuario', 'archivos.usuario')->findOrFail($id)]);
     }
 
     /**
@@ -76,6 +76,8 @@ class ProveedoresController extends Controller
         if ($proveedor->partes()->exists()) {
             throw new ReglaNegocioException("No se puede borrar a {$proveedor->nombre}: tiene partes de proveedor.");
         }
+
+        $proveedor->delete();
 
         return redirect()->route('proveedores.index')
             ->with('mensaje', "Proveedor {$proveedor->nombre} eliminado correctamente.");
