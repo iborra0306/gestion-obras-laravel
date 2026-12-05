@@ -49,8 +49,11 @@ class ObrasController extends Controller
             'partes-proveedor' => ['partesProveedor.proveedor'],
             'partes-especialista' => ['partesEspecialista.especialista'],
             'ingresos' => ['ingresos'],
-            default => ['cliente', 'presupuestos'],
+            default => ['cliente', 'presupuestos.lineas'],
         });
+
+        // Como las bitacoras se ven en todas las pestañaas asi se cargan siempre
+        $obra->load(['observaciones.usuario', 'incidencias.usuario', 'archivos']);
 
         $r = $resumen->obra($obra);
 

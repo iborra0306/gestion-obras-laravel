@@ -7,4 +7,8 @@
     <x-pestanas :pestanas="$pestanas" :activa="$pestana" />
 
     @include('obras.pestanas.' . $pestana)
+
+    @include('bitacoras.observaciones', ['modelo' => $obra, 'tipo' => 'obras'])
+    @include('bitacoras.incidencias', ['modelo' => $obra, 'tipo' => 'obras'])
+    @include('bitacoras.archivos', ['modelo' => $obra, 'tipo' => 'obras'])
 </x-layout>

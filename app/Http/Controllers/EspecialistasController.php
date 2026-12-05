@@ -43,7 +43,7 @@ class EspecialistasController extends Controller
      */
     public function show(string $id): View
     {
-        return view('especialistas.show', ['especialista' => Especialista::findOrFail($id)]);
+        return view('especialistas.show', ['especialista' => Especialista::with(['observaciones.usuario', 'incidencias.usuario'])->findOrFail($id)]);
     }
 
     /**

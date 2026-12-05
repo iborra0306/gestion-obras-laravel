@@ -25,4 +25,7 @@
             <p class="text-slate-500">No hay presupuestos.</p>
         @endforelse
     </x-tarjeta>
+
+    @include('bitacoras.observaciones', ['modelo' => $proveedor, 'tipo' => 'proveedores'])
+    @include('bitacoras.archivos', ['modelo' => $proveedor, 'tipo' => 'proveedores'])
 </x-layout>

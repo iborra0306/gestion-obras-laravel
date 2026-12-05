@@ -18,7 +18,7 @@ class TrabajadoresController extends Controller
 
     public function show(int $id): View
     {
-        return view('trabajadores.show', ['trabajador' => Trabajador::findOrFail($id)]);
+        return view('trabajadores.show', ['trabajador' => Trabajador::with(['observaciones.usuario', 'archivos.usuario'])->findOrFail($id)]);
     }
 
     public function create(): View

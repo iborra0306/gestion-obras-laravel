@@ -43,7 +43,7 @@ class ProveedoresController extends Controller
      */
     public function show(string $id): View
     {
-        return view('proveedores.show', ['proveedor' => Proveedor::findOrFail($id)]);
+        return view('proveedores.show', ['proveedor' => Proveedor::with('observaciones.usuario', 'archivos.usuario')->findOrFail($id)]);
     }
 
     /**

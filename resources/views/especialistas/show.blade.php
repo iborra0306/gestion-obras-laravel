@@ -24,4 +24,7 @@
             <p class="text-slate-500">No hay presupuestos.</p>
         @endforelse
     </x-tarjeta>
+
+    @include('bitacoras.observaciones', ['modelo' => $especialista, 'tipo' => 'especialistas'])
+    @include('bitacoras.archivos', ['modelo' => $especialista, 'tipo' => 'especialistas'])
 </x-layout>

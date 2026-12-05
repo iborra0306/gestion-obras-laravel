@@ -37,5 +37,9 @@
         <x-campo name="uds" etiqueta="Uds." type="number" />
         <x-campo name="precio" etiqueta="Precio" />
     </x-formulario>
+
+    @include('bitacoras.observaciones', ['modelo' => $presupuesto, 'tipo' => 'presupuestos'])
+    @include('bitacoras.incidencias', ['modelo' => $presupuesto, 'tipo' => 'presupuestos'])
+    @include('bitacoras.archivos', ['modelo' => $presupuesto, 'tipo' => 'presupuestos'])
 </x-layout>
 
