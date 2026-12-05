@@ -6,7 +6,7 @@
     <ul class="mt-4 space-y-2">
         @forelse ($modelo->archivos as $archivo)
             <li class="flex items-center justify-between gap-3">
-                <a href="{{ route('archivos.descarga', $archivo->id) }}">{{ $archivo }}</a>
+                <a href="{{ route('archivos.descarga', $archivo->id) }}">{{ $archivo->nombre_archivo }}</a>
                 <x-borrar :action="route('archivos.destroy', $archivo->id)" pregunta="¿Borrar el archivo?" discreto/>
             </li>
         @empty

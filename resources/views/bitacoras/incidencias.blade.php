@@ -1,6 +1,6 @@
 <x-tarjeta titulo="Incidencias">
     <x-formulario :action="route('bitacoras.incidencias', [$tipo, $modelo->id])" boton="Añadir">
-        <x-campo name="texto" etiqueta="Nueva observación" />
+        <x-campo name="texto" etiqueta="Nueva incidencia" />
     </x-formulario>
 
     <ul class="mt-4 space-y-3">

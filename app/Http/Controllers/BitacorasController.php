@@ -23,7 +23,7 @@ class BitacorasController extends Controller
     public function observacion(ObeservacionRequest $request, string $tipo, int $id): RedirectResponse
     {
         $this->padre($tipo, $id)->observaciones()->create([
-            'texto' => $request->validated('text'),
+            'texto' => $request->validated('texto'),
             'user_id' => $request->user()->id,
         ]);
 
