@@ -88,8 +88,10 @@ class ObrasController extends Controller
             ->with('mensaje', "Obra {$obra->codigo} actualizada correctamente.");
     }
 
-    public function destroy(Obra $obra, ObraService $servicio): RedirectResponse
+    public function destroy(int $id, ObraService $servicio): RedirectResponse
     {
+        $obra = Obra::findOrFail($id);
+
         $servicio->borrar($obra);
 
         return redirect()->route('obras.index')
