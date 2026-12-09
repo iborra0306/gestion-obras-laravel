@@ -11,6 +11,9 @@
             <x-dato etiqueta="Estado">{{ $presupuesto->estado === 'aprobado' ? 'Aprobado' : 'No aprobado' }}</x-dato>
             <x-dato etiqueta="Proveedores">{{ $presupuesto->proveedores->pluck('nombre')->join(', ') }}</x-dato>
             <x-dato etiqueta="Especialistas">{{ $presupuesto->especialistas->pluck('nombre')->join(', ') }}</x-dato>
+            <x-dato etiqueta="Base imponible">{{ number_format($presupuesto->base_imponible, 2, ',', '.') }}</x-dato>
+            <x-dato etiqueta="IVA">{{ number_format($presupuesto->cuota_iva, 2, ',', '.') }}</x-dato>
+            <x-dato etiqueta="Total">{{ number_format($presupuesto->total, 2, ',', '.') }}</x-dato>
         </dl>
     </x-tarjeta>
 
