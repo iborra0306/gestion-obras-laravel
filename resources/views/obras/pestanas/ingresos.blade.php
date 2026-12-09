@@ -1,9 +1,9 @@
-<x-tarjeta titulo="Ingresos">
+<x-tarjeta titulo="Ingresos" :relleno="false">
     <x-slot:acciones>
         <x-boton :href="route('obras.ingresos.create', $obra->id)">Nuevo ingreso</x-boton>
     </x-slot:acciones>
 
-    <x-tabla :columnas="['Código', 'Fecha', 'Tipo', 'Importe', '']" vacio="No hay ingresos.">
+    <x-tabla :columnas="['Código', 'Fecha', 'Tipo', 'Importe', '']" vacio="No hay ingresos." plano>
         @foreach ($obra->ingresos as $ingreso)
             <tr>
                 <td>{{ $ingreso->codigo }}</td>

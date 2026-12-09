@@ -1,9 +1,9 @@
-<x-tarjeta titulo="Partes Proveedores">
+<x-tarjeta titulo="Partes Proveedores" :relleno="false">
     <x-slot:acciones>
         <x-boton :href="route('obras.partes-proveedor.create', $obra->id)">Nuevo parte de proveedor</x-boton>
     </x-slot:acciones>
 
-    <x-tabla :columnas="['Fecha', 'Proveedores', 'Documento', 'Importe', 'Estado de pago', '']" vacio="No hay partes de proveedores.">
+    <x-tabla :columnas="['Fecha', 'Proveedores', 'Documento', 'Importe', 'Estado de pago', '']" vacio="No hay partes de proveedores." plano>
         @foreach ($obra->partesProveedor as $parte)
             <tr>
                 <td>{{ $parte->fecha?->format('d/m/Y') }}</td>

@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    /* Enlaces dentro del contenido (los botones y el menú llevan sus propias clases). */
+    main a:not([class]) {
+        @apply font-medium text-amber-700 hover:text-amber-800 hover:underline;
+    }
+}

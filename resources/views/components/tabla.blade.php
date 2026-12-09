@@ -1,13 +1,13 @@
-@props(['columnas' => [], 'vacio' => 'No hay registros todavía.'])
+@props(['columnas' => [], 'vacio' => 'No hay registros todavía.', 'plano' => false])
 
-{{-- Las filas van en el contenido: <tr><td>...</td></tr>. Sin filas, se muestra el mensaje $vacio. --}}
-<div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+{{-- Las filas van en el contenido: <tr><td>...</td></tr>. Sin filas, se muestra el mensaje $vacio. plano: sin marco, para meterla en una x-tarjeta :relleno="false". --}}
+<div @class(['overflow-hidden rounded-xl border border-slate-200 bg-white' => ! $plano])>
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-slate-200 text-sm [&_td]:whitespace-nowrap [&_td]:px-4 [&_td]:py-3 [&_tbody_tr:hover]:bg-slate-50">
-            <thead class="bg-slate-50">
+        <table class="min-w-full text-sm [&_td]:whitespace-nowrap [&_td]:px-4 [&_td]:py-3 [&_tbody_tr:hover]:bg-amber-50/60">
+            <thead class="border-b border-slate-200 bg-slate-50">
                 <tr>
                     @foreach ($columnas as $columna)
-                        <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $columna }}</th>
+                        <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $columna }}</th>
                     @endforeach
                 </tr>
             </thead>

@@ -10,6 +10,7 @@
     <x-kpi etiqueta="Margen proyectado">{{ Formato::n($r['margen_proyectado']) }} €</x-kpi>
 </div>
 
+<div class="grid items-start gap-6 lg:grid-cols-2">
 {{-- Cobro y estado --}}
 <x-tarjeta titulo="Cobro">
     <x-progreso :porcentaje="$r['porcentaje_cobrado']" />
@@ -23,27 +24,30 @@
 
 {{-- Datos de la obra --}}
 <x-tarjeta titulo="Datos de la obra">
-    <dl>
+    <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
         <x-dato etiqueta="Código">{{ $obra->codigo }}</x-dato>
         <x-dato etiqueta="Descripción">{{ $obra->descripcion }}</x-dato>
         <x-dato etiqueta="Cliente">{{ $obra->cliente?->nombre_completo }}</x-dato>
     </dl>
 </x-tarjeta>
+</div>
 
 {{-- Presupuestos vinculados --}}
-<x-tarjeta titulo="Presupuestos">
-    <x-tabla :columnas="['Código', 'Estado', 'Total']" vacio="No hay presupuestos vinculados.">
+<x-tarjeta titulo="Presupuestos" :contador="$obra->presupuestos->count()" :relleno="false">
+    <x-tabla :columnas="['Código', 'Estado', 'Total']" vacio="No hay presupuestos vinculados." plano>
         @foreach ($obra->presupuestos as $presupuesto)
             <tr>
                 <td><a href="{{ route('presupuestos.show', $presupuesto->id) }}">{{ $presupuesto->codigo }}</a></td>
                 <td>{{ $presupuesto->estado }}</td>
-                <td>{{ Formato::n($presupuesto->total) }} €</td>
+                <td class="text-right tabular-nums">{{ Formato::n($presupuesto->total) }} €</td>
             </tr>
         @endforeach
     </x-tabla>
 
-    <x-formulario :action="route('obras.vincular-presupuesto', $obra->id)" boton="Vincular">
-        <x-selector name="presupuesto_id" etiqueta="Presupuesto libre del cliente" :opciones="$libres->pluck('codigo', 'id')" vacio="Elige uno" />
-    </x-formulario>
+    <div class="border-t border-slate-200 bg-slate-50/60 p-5">
+        <x-formulario :action="route('obras.vincular-presupuesto', $obra->id)" boton="Vincular" compacto>
+            <x-selector name="presupuesto_id" etiqueta="Presupuesto libre del cliente" :opciones="$libres->pluck('codigo', 'id')" vacio="Elige uno" />
+        </x-formulario>
+    </div>
 </x-tarjeta>
 

@@ -1,16 +1,16 @@
 @props(['pestanas' => [], 'activa' => null, 'parametro' => 'pestana'])
 
 {{-- Cada pestaña es un enlace a la misma página con ?pestana=clave: no hace falta JavaScript y cada una tiene su URL. --}}
-<nav aria-label="Pestañas" {{ $attributes->merge(['class' => 'border-b border-slate-200']) }}>
-    <ul class="-mb-px flex gap-6 overflow-x-auto">
+<nav aria-label="Pestañas" {{ $attributes->merge(['class' => 'rounded-xl bg-slate-100 p-1']) }}>
+    <ul class="flex gap-1 overflow-x-auto">
         @foreach ($pestanas as $clave => $texto)
             <li class="shrink-0">
                 <a href="{{ request()->fullUrlWithQuery([$parametro => $clave, 'page' => null]) }}"
                    @if ($clave === $activa) aria-current="page" @endif
                    @class([
-                       'inline-block border-b-2 px-1 pb-3 pt-1 text-sm font-medium transition',
-                       'border-amber-500 text-slate-900' => $clave === $activa,
-                       'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700' => $clave !== $activa,
+                       'inline-block whitespace-nowrap rounded-lg px-3.5 py-2 text-sm transition',
+                       'bg-white font-semibold text-slate-900 shadow-sm' => $clave === $activa,
+                       'font-medium text-slate-600 hover:bg-white/60 hover:text-slate-900' => $clave !== $activa,
                    ])>{{ $texto }}</a>
             </li>
         @endforeach

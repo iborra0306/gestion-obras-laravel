@@ -1,14 +1,16 @@
 @props(['titulo' => null])
 
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-slate-100">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-slate-50">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
     <title>{{ $titulo ? $titulo . ' · ' : '' }}{{ config('gestionobras.empresa.nombre') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full font-sans text-slate-800 antialiased">
+<body class="h-full font-sans text-slate-900 antialiased">
     @php
         // Solo se muestran las entradas cuya ruta ya existe: el menú crece con el proyecto.
         $menu = [
@@ -25,10 +27,10 @@
     @endphp
 
     <div class="min-h-full lg:flex">
-        <aside class="bg-slate-900 text-slate-300 lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
-            <a href="{{ url('/') }}" class="flex h-16 items-center gap-3 border-b border-slate-800 px-6">
+        <aside class="border-b border-slate-200 bg-white text-slate-700 lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col lg:border-b-0 lg:border-r">
+            <a href="{{ url('/') }}" class="flex h-16 items-center gap-3 border-b border-slate-200 px-6">
                 <span class="grid size-8 place-items-center rounded-lg bg-amber-500 text-sm font-bold text-slate-900">GO</span>
-                <span class="font-semibold text-white">{{ config('gestionobras.empresa.nombre') }}</span>
+                <span class="font-bold text-slate-900">{{ config('gestionobras.empresa.nombre') }}</span>
             </a>
 
             <nav aria-label="Principal" class="flex gap-6 overflow-x-auto px-3 py-4 lg:flex-1 lg:flex-col lg:overflow-y-auto">
@@ -43,9 +45,9 @@
                                     <li>
                                         <a href="{{ route($ruta) }}" @if ($activo) aria-current="page" @endif
                                            @class([
-                                               'block rounded-md border-l-[3px] px-3 py-2 text-sm font-medium transition',
-                                               'border-amber-400 bg-slate-800 text-white' => $activo,
-                                               'border-transparent hover:bg-slate-800/60 hover:text-white' => ! $activo,
+                                               'block rounded-lg border-l-[3px] px-3 py-2 text-sm transition',
+                                               'border-amber-500 bg-amber-50 font-semibold text-amber-800' => $activo,
+                                               'border-transparent font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900' => ! $activo,
                                            ])>
                                             {{ $texto }}
                                         </a>
@@ -57,21 +59,21 @@
                 @endforeach
             </nav>
 
-            <div class="border-t border-slate-800 px-6 py-4 text-sm">
+            <div class="border-t border-slate-200 px-6 py-4 text-sm">
                 @auth
-                    <p class="font-medium text-white">{{ auth()->user()->name }}</p>
+                    <p class="font-semibold text-slate-900">{{ auth()->user()->name }}</p>
                     @if (auth()->user()->rol)
-                        <p class="text-xs text-slate-400">{{ ucfirst(auth()->user()->rol) }}</p>
+                        <p class="text-xs text-slate-500">{{ ucfirst(auth()->user()->rol) }}</p>
                     @endif
                     @if (Route::has('logout'))
                         <form method="POST" action="{{ route('logout') }}" class="mt-3">
                             @csrf
-                            <button type="submit" class="text-slate-400 hover:text-white">Cerrar sesión</button>
+                            <button type="submit" class="text-slate-500 hover:text-slate-900">Cerrar sesión</button>
                         </form>
                     @endif
                 @else
                     @if (Route::has('login'))
-                        <a href="{{ route('login') }}" class="font-medium text-white hover:text-amber-400">Iniciar sesión</a>
+                        <a href="{{ route('login') }}" class="font-medium text-amber-700 hover:text-amber-800">Iniciar sesión</a>
                     @endif
                 @endauth
             </div>

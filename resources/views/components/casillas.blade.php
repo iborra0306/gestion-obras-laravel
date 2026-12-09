@@ -13,7 +13,7 @@
     <legend class="block text-sm font-medium text-slate-700">{{ $etiqueta }}</legend>
 
     <div @class([
-        'mt-2 flex flex-wrap gap-x-6 gap-y-2 rounded-md bg-white px-3 py-3 shadow-sm ring-1 ring-inset',
+        'mt-2 flex flex-wrap gap-x-6 gap-y-2 rounded-lg bg-white px-3 py-3 ring-1 ring-inset',
         'ring-slate-300' => ! $conError,
         'ring-red-400' => $conError,
     ])>

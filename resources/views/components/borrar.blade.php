@@ -4,7 +4,7 @@
     @csrf
     @method('DELETE')
     @if ($discreto)
-        <button type="submit" class="text-sm font-medium text-red-600 hover:text-red-500">{{ $texto }}</button>
+        <button type="submit" class="text-sm font-semibold text-red-700 hover:text-red-800 hover:underline">{{ $texto }}</button>
     @else
         <x-boton variante="peligro">{{ $texto }}</x-boton>
     @endif

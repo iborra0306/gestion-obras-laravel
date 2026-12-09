@@ -1,26 +1,22 @@
+@use('App\Models\Falta')
+
 <x-layout titulo="Faltas">
-    <x-cabecera titulo="Faltas"/>
+    <x-cabecera titulo="Faltas" :subtitulo="$faltas->total() . ' registros'" />
 
-    <table>
-        <tr>
-            <th>Trabajador</th>
-            <th>Tipo</th>
-            <th>Desde</th>
-            <th>Hasta</th>
-            <th>Días</th>
-        </tr>
-        @forelse ($faltas as $falta)
+    <x-tabla :columnas="['Trabajador', 'Tipo', 'Desde', 'Hasta', 'Días', 'Motivo']" vacio="Todavía no hay faltas.">
+        @foreach ($faltas as $falta)
             <tr>
-                <td>{{ $falta->trabajador->nombre }}</td>
-                <td>{{ $falta->tipo_texto }}</td>
-                <td>{{ $falta->fecha_inicio->format('d/m/Y') }}</td>
-                <td>{{ $falta->fecha_fin->format('d/m/Y') }}</td>
-                <td>{{ $falta->dias }}</td>
+                <td><a href="{{ route('trabajadores.show', $falta->trabajador_id) }}">{{ $falta->trabajador->nombre_completo }}</a></td>
+                <td><x-insignia :color="Falta::COLORES[$falta->tipo] ?? 'gris'">{{ $falta->tipo_texto }}</x-insignia></td>
+                <td class="tabular-nums">{{ $falta->fecha_inicio->format('d/m/Y') }}</td>
+                <td class="tabular-nums">{{ $falta->fecha_fin->format('d/m/Y') }}</td>
+                <td class="tabular-nums">{{ $falta->dias }}</td>
+                <td class="text-slate-600"><span class="block max-w-[14rem] truncate" title="{{ $falta->motivo }}">{{ $falta->motivo ?: '—' }}</span></td>
             </tr>
-        @empty
-            <tr><td colspan="5">Todavía no hay faltas.</td></tr>
-        @endforelse
-    </table>
+        @endforeach
 
-    {{ $faltas->links() }}
+        @if ($faltas->hasPages())
+            <x-slot:pie>{{ $faltas->links() }}</x-slot:pie>
+        @endif
+    </x-tabla>
 </x-layout>

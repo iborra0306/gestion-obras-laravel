@@ -13,7 +13,7 @@
     <select id="{{ $id }}" name="{{ $name }}"
             @if ($conError) aria-invalid="true" aria-describedby="{{ $id }}_error" @endif
             @class([
-                'mt-1 block w-full rounded-md border-0 bg-white px-3 py-2 text-sm shadow-sm ring-1 ring-inset focus:ring-2 focus:ring-inset',
+                'mt-1 block w-full rounded-lg border-0 bg-white px-3 py-2 text-sm ring-1 ring-inset focus:ring-2 focus:ring-inset',
                 'ring-slate-300 focus:ring-amber-500' => ! $conError,
                 'ring-red-400 focus:ring-red-500' => $conError,
             ])>

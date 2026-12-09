@@ -21,6 +21,15 @@ class Falta extends Model
         'otro'          => 'Otro',
     ];
 
+    // Color de la insignia de cada tipo (x-insignia)
+    public const COLORES = [
+        'vacaciones'    => 'azul',
+        'baja_medica'   => 'ambar',
+        'personal'      => 'gris',
+        'injustificada' => 'rojo',
+        'otro'          => 'gris',
+    ];
+
     protected $fillable = ['trabajador_id', 'fecha_inicio', 'fecha_fin', 'tipo', 'motivo', 'user_id'];
 
     protected function casts(): array
