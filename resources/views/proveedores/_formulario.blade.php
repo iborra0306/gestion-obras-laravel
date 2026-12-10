@@ -3,13 +3,13 @@
 
     $campos = [
         'nombre' => ['Nombre', $proveedor?->nombre],
-        'direccion' => ['Direccion', $proveedor?->direccion],
-        'telefono' => ['Telefono', $proveedor?->telefono],
+        'direccion' => ['Dirección', $proveedor?->direccion],
+        'telefono' => ['Teléfono', $proveedor?->telefono],
         'correo' => ['Correo', $proveedor?->correo],
         'tipo' => ['Tipo', $proveedor?->tipo],
         'referencia' => ['Referencia', $proveedor?->referencia],
         'documento' => ['Documento', $proveedor?->documento],
-        'num_documento' => ['Num Documento', $proveedor?->num_documento],
+        'num_documento' => ['Nº de documento', $proveedor?->num_documento],
     ];
 @endphp
 

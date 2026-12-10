@@ -5,7 +5,7 @@
         <x-boton :href="route('trabajadores.create')">Nuevo trabajador</x-boton>
     </x-cabecera>
 
-    <x-tabla :columnas="['Código', 'Nombre', 'Apellido', 'Tipo', 'Telefono', 'Tarifa']" vacio="No hay trabajadores.">
+    <x-tabla :columnas="['Código', 'Nombre', 'Apellidos', 'Tipo', 'Teléfono', 'Tarifa']" :derecha="['Tarifa']" vacio="No hay trabajadores.">
         @foreach ($trabajadores as $trabajador)
             <tr>
                 <td><a href="{{ route('trabajadores.show', $trabajador->id) }}">{{ $trabajador->codigo }}</a></td>
@@ -13,7 +13,7 @@
                 <td>{{ $trabajador->apellido }}</td>
                 <td>{{ $trabajador->tipo }}</td>
                 <td>{{ $trabajador->telefono }}</td>
-                <td>{{ Formato::n($trabajador->coste_hora_estandar) }} €</td>
+                <td class="text-right tabular-nums">{{ Formato::n($trabajador->coste_hora_estandar) }} €</td>
             </tr>
         @endforeach
 

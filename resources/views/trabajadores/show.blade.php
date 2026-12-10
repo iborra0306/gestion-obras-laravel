@@ -11,12 +11,12 @@
         <div class="space-y-6 xl:col-span-2">
             <x-tarjeta titulo="Datos">
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <x-dato etiqueta="Codigo">{{ $trabajador->codigo }}</x-dato>
+                    <x-dato etiqueta="Código">{{ $trabajador->codigo }}</x-dato>
                     <x-dato etiqueta="Nombre">{{ $trabajador->nombre }}</x-dato>
-                    <x-dato etiqueta="Apellido">{{ $trabajador->apellido }}</x-dato>
+                    <x-dato etiqueta="Apellidos">{{ $trabajador->apellido }}</x-dato>
                     <x-dato etiqueta="Tipo">{{ $trabajador->tipo }}</x-dato>
-                    <x-dato etiqueta="Telefono">{{ $trabajador->telefono }}</x-dato>
-                    <x-dato etiqueta="Coste Hora Estandar">{{ Formato::n($trabajador->coste_hora_estandar) }} €</x-dato>
+                    <x-dato etiqueta="Teléfono">{{ $trabajador->telefono }}</x-dato>
+                    <x-dato etiqueta="Coste/hora estándar">{{ Formato::n($trabajador->coste_hora_estandar) }} €</x-dato>
                     <x-dato etiqueta="Horas acumuladas">{{ Formato::n($trabajador->horas_totales) }} h</x-dato>
                     <x-dato etiqueta="Coste acumulado">{{ Formato::n($trabajador->total_euros) }} €</x-dato>
                 </dl>

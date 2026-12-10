@@ -94,6 +94,14 @@ _Pendiente._ La interfaz de `main` en varios idiomas. Se usan los ficheros de `l
     <td align="center"><sub><b>Faltas</b> · de toda la plantilla, por tipo</sub></td>
   </tr>
   <tr>
+    <td><img src="docs/img/gastos.png" alt="Ficha de Gastos de una obra con su balance real"></td>
+    <td><img src="docs/img/portada.png" alt="Obra, pestaña Resumen con los indicadores financieros"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Ficha de Gastos</b> · el balance real de cada obra</sub></td>
+    <td align="center"><sub><b>Resumen financiero</b> · KPI, cobro, estado de pago y salud</sub></td>
+  </tr>
+  <tr>
     <td colspan="2"><img src="docs/img/bitacoras.png" alt="Observaciones, incidencias y archivos de una obra"></td>
   </tr>
   <tr>

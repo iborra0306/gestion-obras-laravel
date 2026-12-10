@@ -10,15 +10,14 @@
         <div class="space-y-6 xl:col-span-2">
             <x-tarjeta titulo="Datos">
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <x-dato etiqueta="Codigo">{{ $gasto->codigo }}</x-dato>
-                    <x-dato etiqueta="Direccion Obra">{{ $gasto->direccion_obra ?? 'Sin direccion'}}</x-dato>
-                    <x-dato etiqueta="Inicio obra">{{ $gasto->inicio_obra ?? '-'}}</x-dato>
-                    <x-dato etiqueta="Fin obra">{{ $gasto->fin_obra ?? ''}}</x-dato>
-                    <x-dato etiqueta="Solicitud obra">{{ $gasto->solicitud_obra}}</x-dato>
-                    <x-dato etiqueta="Mandante">{{ $gasto->mandante  ? 'Si' : 'No'}}</x-dato>
-                    <x-dato etiqueta="Gestion licencia">{{ $gasto->gestion_licencia ? 'Si' : 'No'}}</x-dato>
-                    <x-dato etiqueta="Pago ICIO">{{ $gasto->pago_icio ? 'Si' : 'No'}}</x-dato>
-                    <x-dato etiqueta="Obra">{{ $gasto->obra->codigo }}</x-dato>
+                    <x-dato etiqueta="Código">{{ $gasto->codigo }}</x-dato>
+                    <x-dato etiqueta="Dirección de la obra">{{ $gasto->direccion_obra }}</x-dato>
+                    <x-dato etiqueta="Inicio de la obra">{{ $gasto->inicio_obra?->format('d/m/Y') }}</x-dato>
+                    <x-dato etiqueta="Fin de la obra">{{ $gasto->fin_obra?->format('d/m/Y') }}</x-dato>
+                    <x-dato etiqueta="Solicitud de la obra">{{ $gasto->solicitud_obra?->format('d/m/Y') }}</x-dato>
+                    <x-dato etiqueta="Mandante">{{ $gasto->mandante ? 'Sí' : 'No' }}</x-dato>
+                    <x-dato etiqueta="Gestión de licencia">{{ $gasto->gestion_licencia ? 'Sí' : 'No' }}</x-dato>
+                    <x-dato etiqueta="Pago ICIO">{{ $gasto->pago_icio ? 'Sí' : 'No' }}</x-dato>
                     <x-dato etiqueta="Presupuesto">{{ $gasto->presupuesto?->codigo ?? 'Sin presupuesto'}}</x-dato>
                     <x-dato etiqueta="Obra"><a href="{{ route('obras.show', $gasto->obra) }}">{{ $gasto->obra->codigo }}</a></x-dato>
                     <x-dato etiqueta="Gastos">{{ Formato::n($r['gastos']) }} €</x-dato>

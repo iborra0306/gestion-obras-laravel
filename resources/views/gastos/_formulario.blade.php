@@ -2,7 +2,7 @@
     $gasto ??= null;
 
     $campos = [
-        'direccion_obra' => ['Direccion obra', $gasto?->direccion_obra],
+        'direccion_obra' => ['Dirección de la obra', $gasto?->direccion_obra],
         'inicio_obra' => ['Inicio obra', $gasto?->inicio_obra],
         'solicitud_obra' => ['Solicitud obra', $gasto?->solicitud_obra],
         'fin_obra' => ['Fin obra', $gasto?->fin_obra],

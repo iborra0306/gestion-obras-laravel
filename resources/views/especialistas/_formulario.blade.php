@@ -5,7 +5,7 @@
         'nombre' => ['Nombre', $especialista?->nombre],
         'tipo' => ['Tipo', $especialista?->tipo],
         'referencia' => ['Referencia', $especialista?->referencia],
-        'comunicacion_parte' => ['Parte comunicacion', $especialista?->comunicacion_parte],
+        'comunicacion_parte' => ['Comunicación del parte', $especialista?->comunicacion_parte],
         'telefono' => ['Teléfono', $especialista?->telefono],
         'notas' => ['Notas', $especialista?->notas],
         'correo' => ['Correo', $especialista?->correo],

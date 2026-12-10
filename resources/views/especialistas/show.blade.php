@@ -8,11 +8,11 @@
         <div class="space-y-6 xl:col-span-2">
             <x-tarjeta titulo="Datos">
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <x-dato etiqueta="Codigo">{{ $especialista->codigo }}</x-dato>
+                    <x-dato etiqueta="Código">{{ $especialista->codigo }}</x-dato>
                     <x-dato etiqueta="Nombre">{{ $especialista->nombre }}</x-dato>
                     <x-dato etiqueta="Tipo">{{ $especialista->tipo }}</x-dato>
                     <x-dato etiqueta="Referencia">{{ $especialista->referencia }}</x-dato>
-                    <x-dato etiqueta="Parte comunicacion">{{ $especialista->comunicacion_parte }}</x-dato>
+                    <x-dato etiqueta="Comunicación del parte">{{ $especialista->comunicacion_parte }}</x-dato>
                     <x-dato etiqueta="Teléfono">{{ $especialista->telefono }}</x-dato>
                     <x-dato etiqueta="Notas">{{ $especialista->notas }}</x-dato>
                     <x-dato etiqueta="Correo">{{ $especialista->correo }}</x-dato>

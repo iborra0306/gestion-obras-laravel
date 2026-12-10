@@ -62,14 +62,9 @@ class Falta extends Model
     }
 
     // Texto legible del tipo: $falta->tipo_texto
-    public function getTipoTextoAttribute(): string
+    protected function tipoTexto(): Attribute
     {
-        return self::TIPOS[$this->tipo] ?? '—';
+        return Attribute::get(fn () => self::TIPOS[$this->tipo] ?? '—');
     }
 
-    // Días de la falta, contando el primero y el último: $falta->dias
-    public function getDiasAttribute(): int
-    {
-        return $this->fecha_inicio->diffInDays($this->fecha_fin) + 1;
-    }
 }

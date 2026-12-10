@@ -8,7 +8,7 @@
         <div class="space-y-6 xl:col-span-2">
             <x-tarjeta titulo="Datos">
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <x-dato etiqueta="Codigo">{{ $cliente->codigo }}</x-dato>
+                    <x-dato etiqueta="Código">{{ $cliente->codigo }}</x-dato>
                     <x-dato etiqueta="NIF">{{ $cliente->nif }}</x-dato>
                     <x-dato etiqueta="Dirección">{{ $cliente->direccion }}</x-dato>
                     <x-dato etiqueta="Código postal">{{ $cliente->codPostal }}</x-dato>
