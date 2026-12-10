@@ -7,6 +7,25 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Índice
+
+- [Tres versiones de la misma aplicación](#tres-versiones-de-la-misma-aplicación)
+- [Capturas de pantalla](#capturas-de-pantalla)
+- [Flujo de negocio](#flujo-de-negocio)
+- [Arquitectura](#arquitectura)
+- [Requisitos](#requisitos)
+- [Instalación](#instalación)
+- [Usuarios de demostración](#usuarios-de-demostración)
+- [Tests e integración continua](#tests-e-integración-continua)
+- [Cómo se construyó](#cómo-se-construyó)
+  - [Bloque 0. Entorno y forma de trabajo](#bloque-0-entorno-y-forma-de-trabajo)
+  - [Bloque 5. Introducción a Laravel, sin base de datos](#bloque-5-introducción-a-laravel-sin-base-de-datos)
+  - [Bloque 6. Acceso a datos: la aplicación completa](#bloque-6-acceso-a-datos-la-aplicación-completa)
+  - [Bloque 7. Servicios web: la API REST](#bloque-7-servicios-web-la-api-rest)
+- [Ramas](#ramas)
+
+---
+
 # Gestión de Obras
 
 [![tests](https://github.com/iborra0306/gestion-obras-laravel/actions/workflows/tests.yml/badge.svg)](https://github.com/iborra0306/gestion-obras-laravel/actions/workflows/tests.yml)
@@ -81,25 +100,6 @@ _Pendiente._ La interfaz de `main` en varios idiomas. Se usan los ficheros de `l
     <td colspan="2" align="center"><sub><b>Bitácoras</b> · observaciones, incidencias y archivos en cualquier registro</sub></td>
   </tr>
 </table>
-
----
-
-## Índice
-
-- [Tres versiones de la misma aplicación](#tres-versiones-de-la-misma-aplicación)
-- [Capturas de pantalla](#capturas-de-pantalla)
-- [Flujo de negocio](#flujo-de-negocio)
-- [Arquitectura](#arquitectura)
-- [Requisitos](#requisitos)
-- [Instalación](#instalación)
-- [Usuarios de demostración](#usuarios-de-demostración)
-- [Tests e integración continua](#tests-e-integración-continua)
-- [Cómo se construyó](#cómo-se-construyó)
-  - [Bloque 0. Entorno y forma de trabajo](#bloque-0-entorno-y-forma-de-trabajo)
-  - [Bloque 5. Introducción a Laravel, sin base de datos](#bloque-5-introducción-a-laravel-sin-base-de-datos)
-  - [Bloque 6. Acceso a datos: la aplicación completa](#bloque-6-acceso-a-datos-la-aplicación-completa)
-  - [Bloque 7. Servicios web: la API REST](#bloque-7-servicios-web-la-api-rest)
-- [Ramas](#ramas)
 
 ---
 
