@@ -12,7 +12,7 @@
             <x-tarjeta titulo="Datos">
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                     <x-dato etiqueta="Cliente">{{ $presupuesto->cliente->nombre_completo }}</x-dato>
-                    <x-dato etiqueta="Fecha">{{ $presupuesto->fecha }}</x-dato>
+                    <x-dato etiqueta="Fecha">{{ $presupuesto->fecha?->format('d/m/Y') }}</x-dato>
                     <x-dato etiqueta="Estado">{{ $presupuesto->estado === 'aprobado' ? 'Aprobado' : 'No aprobado' }}</x-dato>
                     <x-dato etiqueta="Proveedores">{{ $presupuesto->proveedores->pluck('nombre')->join(', ') }}</x-dato>
                     <x-dato etiqueta="Especialistas">{{ $presupuesto->especialistas->pluck('nombre')->join(', ') }}</x-dato>
@@ -20,7 +20,7 @@
             </x-tarjeta>
 
             <x-tarjeta titulo="Líneas" :contador="$presupuesto->lineas->count()" :relleno="false">
-                <x-tabla :columnas="['Descripción', 'Uds.', 'Precio', 'Total', '']" vacio="Todavía no hay líneas." plano>
+                <x-tabla :columnas="['Descripción', 'Uds.', 'Precio', 'Total', '']" :derecha="['Uds.', 'Precio', 'Total']" vacio="Todavía no hay líneas." plano>
                     @foreach ($presupuesto->lineas as $linea)
                         <tr>
                             <td>{{ $linea->descripcion }}</td>
@@ -39,7 +39,7 @@
                     <x-formulario :action="route('presupuestos.lineas.store', $presupuesto->id)" boton="Añadir línea" compacto>
                         <x-campo name="descripcion" etiqueta="Descripción" />
                         <x-campo name="uds" etiqueta="Uds." type="number" />
-                        <x-campo name="precio" etiqueta="Precio" />
+                        <x-campo name="precio" etiqueta="Precio" type="number" step="0.01" min="0" />
                     </x-formulario>
                 </div>
             </x-tarjeta>

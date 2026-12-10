@@ -34,11 +34,11 @@
 
 {{-- Presupuestos vinculados --}}
 <x-tarjeta titulo="Presupuestos" :contador="$obra->presupuestos->count()" :relleno="false">
-    <x-tabla :columnas="['Código', 'Estado', 'Total']" vacio="No hay presupuestos vinculados." plano>
+    <x-tabla :columnas="['Código', 'Estado', 'Total']" :derecha="['Total']" vacio="No hay presupuestos vinculados." plano>
         @foreach ($obra->presupuestos as $presupuesto)
             <tr>
                 <td><a href="{{ route('presupuestos.show', $presupuesto->id) }}">{{ $presupuesto->codigo }}</a></td>
-                <td>{{ $presupuesto->estado }}</td>
+                <td><x-insignia :color="$presupuesto->estado === 'aprobado' ? 'verde' : 'gris'">{{ $presupuesto->estado === 'aprobado' ? 'Aprobado' : 'No aprobado' }}</x-insignia></td>
                 <td class="text-right tabular-nums">{{ Formato::n($presupuesto->total) }} €</td>
             </tr>
         @endforeach

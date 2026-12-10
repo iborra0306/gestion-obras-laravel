@@ -3,7 +3,7 @@
         <x-boton :href="route('obras.ingresos.create', $obra->id)">Nuevo ingreso</x-boton>
     </x-slot:acciones>
 
-    <x-tabla :columnas="['Código', 'Fecha', 'Tipo', 'Importe', '']" vacio="No hay ingresos." plano>
+    <x-tabla :columnas="['Código', 'Fecha', 'Tipo', 'Importe', '']" :derecha="['Importe']" vacio="No hay ingresos." plano>
         @foreach ($obra->ingresos as $ingreso)
             <tr>
                 <td>{{ $ingreso->codigo }}</td>
@@ -11,7 +11,7 @@
                 <td>{{ $ingreso->tipo }}</td>
                 <td class="text-right">{{ number_format($ingreso->importe, 2, ',', '.') }}</td>
                 <td class="text-right">
-                    <x-borrar :action="route('obras.ingresos.destroy', [$obra->id, $ingreso->id])" pregunta="¿Borrar el ingresos?" discreto />
+                    <x-borrar :action="route('obras.ingresos.destroy', [$obra->id, $ingreso->id])" pregunta="¿Borrar el ingreso?" discreto />
                 </td>
             </tr>
         @endforeach
