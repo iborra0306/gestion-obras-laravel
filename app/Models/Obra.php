@@ -67,19 +67,9 @@ class Obra extends Model
         return Trabajador::whereHas('lineasTrabajo.parte', fn ($q) => $q->where('obra_id', $this->id));
     }
 
-    public function lineasProveedor(): HasManyThrough
-    {
-        return $this->hasManyThrough(ParteProveedor::class, Proveedor::class);
-    }
-
     public function proveedoresParticipantes(): Builder
     {
         return Proveedor::whereHas('partes', fn ($q) => $q->where('obra_id', $this->id));
-    }
-
-    public function lineasEspecialista(): HasManyThrough
-    {
-        return $this->hasManyThrough(ParteEspecialista::class, Especialista::class);
     }
 
     public function especialistasParticipantes(): Builder
