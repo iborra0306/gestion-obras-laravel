@@ -11,7 +11,7 @@
                 <td><a href="{{ route('proveedores.show', $proveedor->id) }}">{{ $proveedor->codigo }}</a></td>
                 <td>{{ $proveedor->nombre }}</td>
                 <td>{{ $proveedor->tipo }}</td>
-                <td class="text-right tabular-nums">{{ Formato::n(0) }} €</td>
+                <td class="text-right tabular-nums">{{ Formato::n($proveedor->partes_sum_importe ?? 0) }} €</td>
             </tr>
         @endforeach
 

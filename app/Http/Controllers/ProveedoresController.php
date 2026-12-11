@@ -16,7 +16,7 @@ class ProveedoresController extends Controller
      */
     public function index(): View
     {
-        return view('proveedores.index', ['proveedores' => Proveedor::orderby('codigo')->paginate(15)]);
+        return view('proveedores.index', ['proveedores' => Proveedor::withSum('partes', 'importe')->orderBy('codigo')->paginate(15)]);
     }
 
     /**

@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Obra;
 use App\Models\ParteEspecialista;
+use App\Models\ParteProveedor;
+use App\Models\Proveedor;
 use App\Models\Trabajador;
 use App\Models\User;
 use Database\Seeders\UsersTableSeeder;
@@ -56,5 +58,15 @@ class CorreccionesTest extends TestCase
             ->assertRedirect();
 
         $this->assertSame(1, $gasto->observaciones()->count());
+    }
+
+    public function test_el_listado_de_proveedores_suma_el_importe_de_sus_partes()
+    {
+        $this->actingAs(User::factory()->create());
+        $proveedor = Proveedor::factory()->create();
+        ParteProveedor::factory()->create(['proveedor_id' => $proveedor->id, 'importe' => 1000]);
+        ParteProveedor::factory()->create(['proveedor_id' => $proveedor->id, 'importe' => 250.5]);
+
+        $this->get(route('proveedores.index'))->assertOk()->assertSee('1.250,50 €');
     }
 }
