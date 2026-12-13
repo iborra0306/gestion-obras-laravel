@@ -24,4 +24,10 @@ return [
     // Tarifa por defecto de un trabajador nuevo (€/h)
     'coste_hora_por_defecto' => 20,
 
+    'tablas_crud_api' => [
+        'clientes', 'trabajadores', 'faltas', 'proveedores', 'especialistas',
+        'presupuestos', 'lineas_presupuesto', 'obras', 'gastos', 'ingresos',
+        'partes_trabajo', 'lineas_parte_trabajo', 'partes_proveedor', 'partes_especialista',
+    ],
+
 ];

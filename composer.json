@@ -8,9 +8,12 @@
     "require": {
         "php": "^8.3",
         "darkaonline/l5-swagger": "^12.0",
+        "laminas/laminas-diactoros": "^3.10",
         "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "mevdschee/php-crud-api": "^2.16",
+        "symfony/psr-http-message-bridge": "^8.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
