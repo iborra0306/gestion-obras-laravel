@@ -2,10 +2,9 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class ClienteRequest extends FormRequest
+class ClienteRequest extends GestionRequest
 {
     public function authorize(): bool
     {
