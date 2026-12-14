@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\API\ClienteController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Psr\Http\Message\ServerRequestInterface;
@@ -9,7 +10,7 @@ use Tqdev\PhpCrudApi\Config\Config;
 Route::prefix('v1')->name('api.')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('user', fn (Request $request) => $request->user());
-        // los recursos, a partir de 7.4
+        Route::apiResource('clientes', ClienteController::class)->parameters(['clientes' => 'cliente']);
     });
 });
 
