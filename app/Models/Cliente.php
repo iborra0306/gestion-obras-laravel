@@ -38,4 +38,6 @@ class Cliente extends Model
     {
         return $this->hasMany(Ingreso::class);
     }
+
+    public const BUSCABLES = ['codigo', 'nombre', 'apellidos', 'nif', 'telefono'];
 }

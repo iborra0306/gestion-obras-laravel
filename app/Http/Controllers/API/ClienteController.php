@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Exceptions\ReglaNegocioException;
+use App\Helpers\FilterHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClienteRequest;
 use App\Http\Resources\ClienteResource;
@@ -16,10 +17,7 @@ class ClienteController extends Controller
      */
     public function index(Request $request)
     {
-        return ClienteResource::collection(
-            Cliente::orderBy($request->sort ?? 'id', $request->order ?? 'asc')
-                ->paginate($request->per_page)
-        );
+        return ClienteResource::collection(FilterHelper::applyFilter(Cliente::query(), $request, Cliente::BUSCABLES));
     }
 
     /**
